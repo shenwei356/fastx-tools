@@ -1,7 +1,7 @@
 [package]
 authors = ["Wei Shen <shenwei356@gmail.com>"]
 name = "fastx-tools"
-version = "0.1.3"
+version = "0.1.4"
 edition = "2024"
 license = "MIT"
 description = "fastx-tools is a toolkit for FASTA/Q file manipulation, for learning purposes"
@@ -14,12 +14,19 @@ readme = "README.md"
 
 
 [dependencies]
-anyhow = "1.0.100"
-clap = { version = "4.5.53", features = ["derive"] }
+anyhow = "1.0.105"
+clap = { version = "4.6.10", features = ["derive"] }
 
 # fastseq = { path = "../fastseq" }
-fastseq = "0.1.4"
-needletail = "0.7.3"
+fastseq = "0.2.0"
+needletail = "0.7.4"
+
+# Enable the bundled BGZF encoder for the published Linux and Apple Silicon targets.
+# Windows MSVC and other targets use zlib-rs unless explicitly enabled.
+[target.'cfg(any(all(target_os = "linux", target_arch = "x86_64", any(target_env = "gnu", target_env = "musl")), all(target_os = "linux", target_arch = "aarch64", target_env = "gnu"), all(target_os = "macos", target_arch = "aarch64")))'.dependencies]
+fastseq = { version = "0.2.0", features = [
+    "libdeflater",
+] }
 
 [dependencies.pprof]
 version = "0.15.0"
@@ -32,6 +39,7 @@ optional = true
 
 [features]
 default = []
+libdeflater = ["fastseq/libdeflater"]
 pprof = ["dep:pprof", "scopeguard"]
 
 # The profile that 'dist' will build with
