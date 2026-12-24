@@ -16,7 +16,7 @@ toolchain. Ordinary gzip uses zlib-rs on all targets.
 
 ## Benchmarking
 
-Measured on 2026-12-23 on Linux x86-64 with an AMD Ryzen 7 PRO 6850U
+Measured on 2026-12-24 on Linux x86-64 with an AMD Ryzen 7 PRO 6850U
 (16 logical CPUs). All three tools were run from `/usr/local/bin`.
 
 - [seqtk](https://github.com/lh3/seqtk) 1.5-r133
@@ -52,28 +52,28 @@ Human T2T genome with multiple-line sequences (`t.human.fna`).
 
 | Command | Elapsed (s) | Peak RSS (MiB) |
 | --- | ---: | ---: |
-| `seqtk seq` | 1.164 | 245.52 |
-| `seqkit seq -w 0` | 1.126 | 478.61 |
-| `fastx-tools seq` | **1.115** | 246.55 |
-| `fastx-tools seq-needletail` | 2.020 | 512.32 |
+| `seqtk seq` | 3.467 | 245.25 |
+| `seqkit seq -w 0` | 3.408 | 477.85 |
+| `fastx-tools seq` | **1.260** | 246.21 |
+| `fastx-tools seq-needletail` | 3.382 | 509.83 |
 
 Human T2T genome with single-line sequences (`t.human.single-line.fna`).
 
 | Command | Elapsed (s) | Peak RSS (MiB) |
 | --- | ---: | ---: |
-| `seqtk seq` | 1.140 | 245.31 |
-| `seqkit seq -w 0` | **1.085** | 472.98 |
-| `fastx-tools seq` | 1.123 | 246.30 |
-| `fastx-tools seq-needletail` | 1.392 | 249.32 |
+| `seqtk seq` | 1.767 | 245.27 |
+| `seqkit seq -w 0` | **1.028** | 475.68 |
+| `fastx-tools seq` | 1.058 | 246.06 |
+| `fastx-tools seq-needletail` | 1.382 | 249.30 |
 
 Five million single-end 150 bp reads (`t.fq`).
 
 | Command | Elapsed (s) | Peak RSS (MiB) |
 | --- | ---: | ---: |
-| `seqtk seq` | 1.254 | 8.43 |
-| `seqkit seq -w 0` | 0.828 | 36.11 |
-| `fastx-tools seq` | **0.615** | 9.37 |
-| `fastx-tools seq-needletail` | 0.644 | 9.06 |
+| `seqtk seq` | 1.244 | 8.29 |
+| `seqkit seq -w 0` | 0.752 | 30.32 |
+| `fastx-tools seq` | **0.568** | 9.21 |
+| `fastx-tools seq-needletail` | 0.596 | 9.21 |
 
 ### Compressed FASTA/Q input and plain output
 
@@ -81,19 +81,19 @@ Gzip-compressed human T2T genome (`t.human.fna.gz`).
 
 | Command | Elapsed (s) | Peak RSS (MiB) |
 | --- | ---: | ---: |
-| `seqtk seq` | 8.756 | 245.38 |
-| `seqkit seq -w 0` | 10.536 | 482.09 |
-| `fastx-tools seq` | **4.439** | 246.37 |
-| `fastx-tools seq-needletail` | 6.146 | 504.46 |
+| `seqtk seq` | 8.880 | 245.36 |
+| `seqkit seq -w 0` | 4.976 | 481.11 |
+| `fastx-tools seq` | **4.576** | 246.36 |
+| `fastx-tools seq-needletail` | 6.238 | 509.93 |
 
 Gzip-compressed single-end reads (`t.fq.gz`).
 
 | Command | Elapsed (s) | Peak RSS (MiB) |
 | --- | ---: | ---: |
-| `seqtk seq` | 4.501 | 8.45 |
-| `seqkit seq -w 0` | 4.339 | 37.18 |
-| `fastx-tools seq` | **1.876** | 9.52 |
-| `fastx-tools seq-needletail` | 1.953 | 9.47 |
+| `seqtk seq` | 4.509 | 8.42 |
+| `seqkit seq -w 0` | **1.793** | 36.88 |
+| `fastx-tools seq` | 1.858 | 9.53 |
+| `fastx-tools seq-needletail` | 1.898 | 9.37 |
 
 ### Gzip input and compressed output
 
@@ -105,10 +105,10 @@ the same FASTQ bytes as the input.
 
 | Command | Format | Elapsed (s) | Peak RSS (MiB) | Output size (MiB) |
 | --- | --- | ---: | ---: | ---: |
-| `seqtk seq t.fq.gz \| pigz -c > t.seqtk.gz` | gzip | 14.723 | 20.62 | 313.90 |
-| `seqkit seq -w 0 t.fq.gz -o t.seqkit.gz` | BGZF | 4.921 | 35.64 | 346.36 |
-| `fastx-tools seq t.fq.gz -o t.fastx.gz` | gzip | 4.662 | 13.84 | 315.34 |
-| `fastx-tools seq-needletail t.fq.gz -o t.needletail.gz` | gzip | **4.598** | 13.62 | 315.34 |
+| `seqtk seq t.fq.gz \| pigz -c > t.seqtk.gz` | gzip | 14.572 | 20.65 | 313.90 |
+| `seqkit seq -w 0 t.fq.gz -o t.seqkit.gz` | BGZF | **3.745** | 36.60 | 346.36 |
+| `fastx-tools seq t.fq.gz -o t.fastx.gz` | gzip | 4.779 | 13.79 | 315.34 |
+| `fastx-tools seq-needletail t.fq.gz -o t.needletail.gz` | gzip | 4.854 | 13.78 | 315.34 |
 
 ## License
 
